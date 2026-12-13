@@ -23,23 +23,30 @@ struct ini_station
   t_ds18b20 tsoil_config;
 };
 
+/*
+* Analog pin:
+* 14=A0; 15=A1; 16=A2; 17=A3; 18=A4; 19=A5
+*
+* powerPin: Pin to power the sensor between a read (you need to adapt according to your needs)
+* raedPin: Value read by the sensor (you need to adapt according to your needs)
+* refMin; Temperature measured in the ice using a thermometer
+* refMax: Temperature measured in boiling water using a thermometer
+* min: Temperature measured in the ice with the DS18B20 sensor
+* max: Temperature measured in boiling water with the DS18B20 sensor
+*/
+
 ini_station station = {
     "Station 29",       // Station name
     29,                 // station ID
     true,
-    {1,14,0,97,0,0},    // b1; ds18b20 calibration: powerPin, Analog  readPin, refMin, refMax, min, max
-    false,              // 0=Unactive; 14=A0; *15=A1*; 16=A2; 17=A3; 18=A4; 19=A5
-    {2,15,0,97,0,0},    // b2; ds18b20 calibration: powerPin, Analog  readPin, refMin, refMax, min, max
-    false,              // 
-    {3,16,0,97,0,0},    // b3; ds18b20 calibration: powerPin, Analog  readPin, refMin, refMax, min, max
-    false,              // 
-    {4,17,0,97,0,0},    // b4; ds18b20 calibration: powerPin, Analog  readPin, refMin, refMax, min, max
-    true,               // 
-    {4,19,0,97,0, 97},  // ts: ds18b20 calibration: powerPin, Analog  readPin, refMin, refMax, min, max
+    {1,14,0,97,0,0},    // (b1) powerPin, readPin (analog), refMin, refMax, min, max
+    false,            
+    {2,15,0,97,0,0},    // (b2) powerPin, readPin (analog), refMin, refMax, min, max
+    false,               
+    {3,16,0,97,0,0},    // (b3) powerPin, readPin (analog), refMin, refMax, min, max
+    false,               
+    {4,17,0,97,0,0},    // (b4) powerPin, readPin (analog), refMin, refMax, min, max
+    true,               
+    {5,19,0,97,0, 97},  // (ts), powerPin, readPin (analog), refMin, refMax, min, max
     
 };
-
-/*
- * refMin, refMax, min, max is used to compensate the value
- * That part will be done later
- */
