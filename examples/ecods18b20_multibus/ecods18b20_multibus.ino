@@ -158,20 +158,20 @@ void setup() {
 
 void loop() {
   /*
-  * Read the temperature of fift DS18B20 sensor each 5 seconds
+  * Read the temperature of second DS18B20 sensor each 5 seconds
   *
-  * You can duplicate the code for other sensors by adapting the variable station.temperature_soil_active and station.tsoil_config.pinPower
-  * with station.bud1_active and station.bud1_config or station.bud2_active and station.bud2_config, etc...
+  * You can duplicate the code for other sensors by adapting the variable station.temperature_soil_active and station.bud2_config.pinPower
+  * with station.bud1_active and station.bud1_config or station.bud2_active and station.bud3_config, etc...
   */
   
-  if(station.temperature_soil_active == true){
+  if(station.bud2_active == true){
     Serial.println(F("\r\n# Read the sensors 5"));
     // Power the sensor
     #if defined(PCF)
-      expander.digitalWrite(station.tsoil_config.pinPower, HIGH);  // Put pin HIGH
+      expander.digitalWrite(station.bud2_config.pinPower, HIGH);  // Put pin HIGH
     #else
       // You should consider this section if you are not using a PCF port expender
-      digitalWrite(station.tsoil_config.pinPower,HIGH);
+      digitalWrite(station.bud2_config.pinPower,HIGH);
     #endif
 
     delay(750);
@@ -186,13 +186,41 @@ void loop() {
 
     // Power off the sensor
     #if defined(PCF)
-      expander.digitalWrite(station.tsoil_config.pinPower, LOW);  // Put pin LOW
+      expander.digitalWrite(station.bud2_config.pinPower, LOW);  // Put pin LOW
     #else
       // You should consider this section if you are not using a PCF port expender
-      digitalWrite(station.tsoil_config.pinPower,LOW);                                 // If you dont
+      digitalWrite(station.bud2_config.pinPower,LOW);                                 // If you dont
     #endif
+  
+
+    /* Accurated measures:
+    * 
+    * For more precise measurements, prepare a bowl of boiling water and a bowl of ice. 
+    * Measure the temperature of the boiling water and the ice with the sensor and then with a thermometer. 
+    * Record the measured in
+    *
+    * tMin = minimum value measured in the ice by the sensor
+    * tMax = maximum value measured in boiling water by the sensor
+    * refMin = minimum value measured in the ice by a thermometer
+    * refMax = maximum value measured in boiling water by the thermoter
+    * (report those value into the configuration file (station-29.h) or directely into the function corrected())
+    *
+    * rawRange = tMax - tMin
+    * refRange= refMax - refMin
+    */
+
+    float rawRange = station.bud2_config.tMax-station.bud2_config.tMin;
+    float refRange = station.bud2_config.refMax-station.bud2_config.refMin;
+
+    ecods18b20.corrected(temperature_soil, station.bud2_config.tMin, station.bud2_config.refMin, rawRange, refRange);
+
+    
+
   } // END if(station.temperature_soil_active == true){
   
+
+  
+
   delay(5000);
   temperature_soil = 0;                                               // (Not really needed)
 
