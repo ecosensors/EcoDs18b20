@@ -3,7 +3,7 @@
 */
 
 /*
-* You should consider the [compensated_value.ino file](https://github.com/ecosensors/EcoDs18b20/tree/main/examples/compensated_value)
+// You should consider the [compensated_value.ino file](https://github.com/ecosensors/EcoDs18b20/tree/main/examples/compensated_value)
 */
 
 #include <OneWire.h>
