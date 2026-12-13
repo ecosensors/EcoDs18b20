@@ -2,6 +2,10 @@
 * The scrpt is distributed  WITHOUT WARRANTY
 */
 
+/*
+* You should consider the [compensated_value.ino file](https://github.com/ecosensors/EcoDs18b20/tree/main/examples/compensated_value)
+*/
+
 #include <OneWire.h>
 #include <Ecods18b20.h>
 
@@ -30,6 +34,10 @@ void setup() {
     Serial.print((int16_t)temperature_soil); Serial.println(F("C"));
   }
   digitalWrite(pinPower,LOW);
+
+  /*
+  * You should concider to compensate the value according to
+  */
 
 }
 

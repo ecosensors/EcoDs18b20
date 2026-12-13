@@ -212,7 +212,8 @@ void loop() {
     float rawRange = station.bud2_config.tMax-station.bud2_config.tMin;
     float refRange = station.bud2_config.refMax-station.bud2_config.refMin;
 
-    ecods18b20.corrected(temperature_soil, station.bud2_config.tMin, station.bud2_config.refMin, rawRange, refRange);
+    serial.println(F("Compensated value:"));
+    Serial.println(ecods18b20.corrected(temperature_soil, station.bud2_config.tMin, station.bud2_config.refMin, rawRange, refRange));
 
     
 
