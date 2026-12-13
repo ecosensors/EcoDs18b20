@@ -1,7 +1,7 @@
 /*
 * EcoSensors
 * Library is distributed  WITHOUT WARRANTY
-* 
+* Feel free to share your improvement
 */
 
 #include "Arduino.h"
@@ -18,7 +18,6 @@
 * A3 => 17
 * A4 => 18
 * A5 => 19
-* 
 */
 
 Ecods18b20::Ecods18b20()
@@ -33,24 +32,26 @@ Ecods18b20::Ecods18b20()
 */
 int Ecods18b20::get_temperature(OneWire* ds, float *temperature_soil, bool reset_search)
 {
-  _wire = ds; // Does it makes sens to do it
+  _wire = ds;
   
   //Serial.println(F("Getting temperature"));
   
   delay(500);
   byte data[9], addr[8];
-  // data[] : Données lues depuis le scratchpad
-  // addr[] : Adresse du module 1-Wire détecté  
-  // Reset le bus 1-Wire ci nécessaire (requis pour la lecture du premier capteur)
-    
-  if (reset_search) {
+  // data[] : Data read frrom the scratchpad
+  // addr[] : Address of the detected 1-Wire module 
+  
+  // Reset the 1-Wire bus /required for the 1st sensor reading)  
+  if (reset_search)
+  {
     _wire->reset_search();
   }
      
-  // Recherche le prochain capteur 1-Wire disponible
-  if (!_wire->search(addr)) {
-    // Pas de capteur
-    Serial.println(F("  No sensor found"));
+  // Search for the next available 1-Wire sensor
+  if(!_wire->search(addr))
+  {
+    // No sensor
+    Serial.println(F("[DS18B20] No sensor found"));
     return 0;
   }
   else
@@ -58,59 +59,59 @@ int Ecods18b20::get_temperature(OneWire* ds, float *temperature_soil, bool reset
     switch (addr[0])
     {
       case 0x10:
-        Serial.println("  Chip = DS18S20");  // or old DS1820
+        Serial.println("[DS18B20] Chip = DS18S20");  // or old DS1820
         break;
      	case 0x28:
-        Serial.println("  Chip = DS18B20");
+        Serial.println("[DS18B20] Chip = DS18B20");
         break;
       case 0x22:
-        Serial.println("  Chip = DS1822");
+        Serial.println("[DS18B20] Chip = DS1822");
         break;
       default:
-        Serial.println("  Device is not a DS18x20 family device.");
+        Serial.println("[DS18B20] Device is not a DS18x20 family device.");
         return -2;
     } 
   }	
 
-  // Vérifie que l'adresse a été correctement reçue 
+  // Check if the address is valid
   if (OneWire::crc8(addr, 7) != addr[7])
   {
     // Adresse invalide
-    Serial.println(F("  Invalid address"));
+    Serial.println(F("[DS18B20] Invalid address"));
     return -1;
   }
   
-  // Vérifie qu'il s'agit bien d'un DS18B20 
+  // Check if the sensor is valid
   if (addr[0] != 0x28)
   {
-    Serial.println(F("  Invalid sensor"));
+    Serial.println(F("[DS18B20] Invalid sensor"));
     return -2;
   }
 
   // the first ROM byte indicates which chip
-	// Reset le bus 1-Wire et sélectionne le capteur
+	// Reset the bus 1-Wire and select a sensor
   _wire->reset();
   _wire->select(addr);
     
-  // Lance une prise de mesure de température et attend la fin de la mesure
+  // Initiate a temperature measurement and wait for it to complete.
   _wire->write(0x44, 1);
   delay(800);
     
-  // Reset le bus 1-Wire, sélectionne le capteur et envoie une demande de lecture du scratchpad
+  // Reset the 1-Wire bus, select the sensor and request a reading of the scratchpad
   _wire->reset();
   _wire->select(addr);
   _wire->write(0xBE);
 
-  // Lecture du scratchpad
+  // Read the scratchpad
   for (byte i = 0; i < 9; i++)
   {
     data[i] = _wire->read();
   }
-
-  // Calcul de la température en degré Celsius 
+ 
+  // Calculate the temperature in °C
   *temperature_soil = (int16_t) ((data[1] << 8) | data[0]) * 0.0625;
 
-  // Pas d'erreur
+  // No error
   return 1;
 }
 
@@ -128,7 +129,10 @@ float Ecods18b20::corrected(float *temperature, float rawLow, float referenceLow
 }
 
 
-// Not tested yet
+
+/*
+* the following code has not been tested yet
+*/
 void Ecods18b20::scan(byte readPin)
 {
   Serial.print(F("# Scan DS18B20 on BUS ")); Serial.println(readPin);
@@ -154,7 +158,7 @@ void Ecods18b20::scan(byte readPin)
       {
         if (address[i] < 0x10) Serial.write('0');
         Serial.print(address[i], HEX);
-        _sensorsAddr[readPin][s][i]=address[i];             // Save into an array to use it later
+        _sensorsAddr[readPin][s][i]=address[i];     // Save into an array to use it later
         Serial.write(' ');
       }
       

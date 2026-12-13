@@ -2,7 +2,6 @@
 /*
 * EcoSensors
 * Library is distributed WITHOUT WARRANTY
-* 
 */
 
 // Not used yet
@@ -12,7 +11,6 @@ enum DS18B20_RCODES {
   INVALID_ADDRESS,  // Adresse reçue invalide
   INVALID_SENSOR  // Capteur invalide (pas un DS18B20)
 };
-
 
 #ifndef Ecods18b20_h
 #define Ecods18b20_h
@@ -26,8 +24,7 @@ class Ecods18b20{
  		OneWire* _wire;
  		int _numberOfConnectedSensors;
  		byte _sensorsAddr[4][4][8];
- 		
-	
+
 	public:
 		Ecods18b20();
 		int get_temperature(OneWire* ds, float *temperature_soil, bool reset_search);
