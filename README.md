@@ -1,14 +1,14 @@
 # EcoDs18b20
 v1.0.0
  
- The library has been tested for the ATSAMD21G18 ARM Cortex M0 at 48Mhz board with 3V3 logic and it is distributed WITHOUT WARRANTY.
+The library has been tested for the ATSAMD21G18 ARM Cortex M0 at 48Mhz board with 3V3 logic and it is distributed WITHOUT WARRANTY.
 
- That simple library allow you to work with up to 5 DS18B20 sensors which are not on the same bus. You will be able to define the data line pin, the power pin for each sensors tanks to a configurtion file. The power pin will let you to power on the sensor(s) only during a measure.
 
- Additionnaly, you will be able to calibrate the sensors.
+That simple library allow you to work with up to 5 DS18B20 sensors which are not on the same bus. You will be able to define the data line pin, the power pin for each sensors tanks to a configurtion file. The power pin will let you to power on the sensor(s) only during a measure.
+
+Additionnaly, you will be able to calibrate the sensors.
  
- You will need a pull-up resistor of about 4.7 KOhm between the 1-Wire data line and the 3.3V
-
+You will need a pull-up resistor of about 4.7 KOhm between the 1-Wire data line and the 3.3V
 
 
 ## Temperature with a compensated value
