@@ -1,5 +1,4 @@
 # EcoDs18b20
-v1.0.0
  
 The library has been tested for the ATSAMD21G18 ARM Cortex M0 at 48Mhz board with 3V3 logic and it is distributed WITHOUT WARRANTY.
 
